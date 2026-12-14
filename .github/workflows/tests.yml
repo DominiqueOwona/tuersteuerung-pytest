@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - name: Schnelle Tests
+        run: pytest -m "not dauertest" --junitxml=report-schnell.xml
+      - name: Dauertests
+        run: pytest -m dauertest --junitxml=report-dauer.xml
+      - name: Rückverfolgbarkeitsmatrix (alle Tests)
+        if: always()
+        run: pytest -q --rv-bericht berichte/rueckverfolgbarkeit.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testberichte-${{ matrix.python-version }}
+          path: |
+            report-*.xml
+            berichte/

@@ -1,0 +1,18 @@
+[project]
+name = "tuersteuerung-pytest"
+version = "0.1.0"
+description = "Lernprojekt: anforderungsbasierte Tests mit pytest für eine simulierte Türsteuerung"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "req(id): Rückverfolgbarkeit zur Anforderung in SPEZIFIKATION.md (REQ-xx)",
+    "meta: prüft das Testprojekt selbst (keine Anforderung, nicht in der Matrix)",
+    "dauertest: lange Dauer- und Lebensdauertests (auslassen mit -m \"not dauertest\")",
+]
